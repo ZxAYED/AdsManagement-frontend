@@ -11,13 +11,14 @@ import { logout, selectCurrentUser } from "@/store/Slices/AuthSlice/authSlice";
 import { motion } from "framer-motion";
 import { ChevronDown, LogOut, User } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { navItems } from "./Home";
 import { LiveChatSystem } from "./LiveChat/LiveChatSystem";
 
 export function UserDashboardNavbar() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const user = useAppSelector(selectCurrentUser);
 
   const userName = user?.first_name + " " + user?.last_name;
@@ -76,14 +77,12 @@ export function UserDashboardNavbar() {
                 align="end"
                 className="w-fit bg-[#1A2342] border-none flex items-center shadow-[0_0_12px_rgba(9,72,157,0.9)]  justify-center flex-col"
               >
-                <DropdownMenuItem className="cursor-pointer hover:bg-[linear-gradient(291deg,_#38B6FF_-45.64%,_#09489D_69.04%)] text-secondary-color hover:text-white w-full">
-                  <Link
-                    to="/user-dashboard/userPanel"
-                    className="flex items-center w-full"
-                  >
-                    <User className="h-4 w-4 mr-2" />
-                    Profile
-                  </Link>
+                <DropdownMenuItem
+                  onSelect={() => navigate("/user-dashboard/userPanel")}
+                  className="cursor-pointer hover:bg-[linear-gradient(291deg,_#38B6FF_-45.64%,_#09489D_69.04%)] text-secondary-color hover:text-white w-full"
+                >
+                  <User className="h-4 w-4 mr-2" />
+                  Profile
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem

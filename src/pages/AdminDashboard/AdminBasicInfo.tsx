@@ -1,3 +1,4 @@
+import EmailChangePanel from "@/components/EmailChangePanel";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import CommonDashboardButton from "@/common/CommonDashBoardButton";
 import CommonInputField from "@/common/CommonInputField";
@@ -83,7 +84,6 @@ const AdminBasicInfo: React.FC = () => {
     const updateData = {
       first_name: formData.firstName,
       last_name: formData.lastName,
-      email: formData.email,
       phone: formData.phone,
       // Add other fields as needed
     };
@@ -161,12 +161,7 @@ const AdminBasicInfo: React.FC = () => {
                 onChange={(val) => handleChange("lastName", val)}
               />
 
-              <CommonInputField
-                label="Email"
-                type="email"
-                value={formData.email}
-                onChange={(val) => handleChange("email", val)}
-              />
+              <label className="block">Current email <input className="block w-full rounded border p-2" type="email" value={formData.email} readOnly /></label>
 
               <CommonInputField
                 label="Phone"
@@ -189,6 +184,7 @@ const AdminBasicInfo: React.FC = () => {
                 </button>
               </div>
             </form>
+              <EmailChangePanel />
           </div>
         </main>
       </div>}

@@ -36,6 +36,12 @@ const userApi = baseApi.injectEndpoints({
       invalidatesTags: ["User"]
     }),
 
+    requestEmailChange: builder.mutation<void, { email: string; currentPassword: string }>({
+      query: (payload) => ({ url: "/auth/email-change/request", method: "POST", body: payload }),
+    }),
+    confirmEmailChange: builder.mutation<void, { code: string }>({
+      query: (payload) => ({ url: "/auth/email-change/confirm", method: "POST", body: payload }),
+    }),
     updateProfile: builder.mutation({
       query: (payload) => ({
         url: "/user/update-profile",
@@ -49,5 +55,5 @@ const userApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetAllUserQuery, useGetSingleUserQuery, useChangePasswordMutation, useUpdateProfileMutation } =
+export const { useGetAllUserQuery, useGetSingleUserQuery, useChangePasswordMutation, useUpdateProfileMutation, useRequestEmailChangeMutation, useConfirmEmailChangeMutation } =
   userApi;
